@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f141e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="6th Builder" />
+  <title>CoC 6th Builder (B.O.B) Fast-Track Guide</title>
+  <style>
+    :root {
+      --bg: #0f141e;
+      --bg-elevated: #171f2e;
+      --bg-card: #1d273b;
+      --bg-card-hover: #243049;
+      --border: #2c3a56;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --gold: #fbbf24;
+      --gold-dim: rgba(251, 191, 36, 0.14);
+      --elixir: #e879f9;
+      --elixir-dim: rgba(232, 121, 249, 0.14);
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.14);
+      --blue: #38bdf8;
+      --blue-dim: rgba(56, 189, 248, 0.14);
+      --red: #f87171;
+      --red-dim: rgba(248, 113, 113, 0.14);
+      --radius: 14px;
+      --nav-height: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 16px) + 20px);
+    }
+
+    /* Sticky Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 20, 30, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .title-group .subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .pct-pill {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0b1018;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #f59e0b, var(--green));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .mini-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 6px;
+      text-align: center;
+    }
+
+    .mini-stat .label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .mini-stat .val {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mini-stat .val.done {
+      color: var(--green);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Next Action Hero Card */
+    .next-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 16px;
+    }
+
+    .next-card .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .next-card .next-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .next-card .next-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Phase Sections */
+    .phase-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .phase-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .phase-header:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .phase-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .phase-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .phase-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--blue-dim);
+      color: var(--blue);
+    }
+
+    .phase-tag.complete {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .phase-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .phase-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .phase-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .phase-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .chevron {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .phase-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .phase-card.collapsed .phase-body {
+      display: none;
+    }
+
+    .phase-body {
+      border-top: 1px solid var(--border);
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Step Item */
+    .step-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .step-item.checked {
+      opacity: 0.62;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .step-item.checked .step-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .step-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 2px solid #475569;
+      background: var(--bg);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .step-check:checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .step-check:checked::after {
+      content: "✓";
+      color: #052e16;
+      font-weight: 900;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .step-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .slot-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .slot-b1 { background: var(--gold-dim); color: var(--gold); }
+    .slot-b2 { background: var(--blue-dim); color: var(--blue); }
+    .slot-lab { background: var(--elixir-dim); color: var(--elixir); }
+    .slot-hv { background: var(--green-dim); color: var(--green); }
+    .slot-both { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .step-detail {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+
+    .step-tip {
+      margin-top: 7px;
+      font-size: 0.77rem;
+      color: #cbd5e1;
+      background: rgba(15, 20, 30, 0.55);
+      border-left: 3px solid var(--gold);
+      padding: 6px 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Tracker Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge.done {
+      background: var(--green-dim);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--green);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .stepper-info .name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stepper-info .sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-step {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-step:active {
+      transform: scale(0.94);
+    }
+
+    .stepper-val {
+      min-width: 48px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .gear-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .gear-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero-plan-box {
+      background: rgba(232, 121, 249, 0.08);
+      border: 1px solid rgba(232, 121, 249, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      margin-top: 8px;
+    }
+
+    /* Tips & Reference Tables */
+    .tip-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .tip-list li {
+      margin-bottom: 8px;
+    }
+
+    .tip-list li strong {
+      color: var(--text);
+    }
+
+    .warn-box {
+      background: var(--red-dim);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #fecaca;
+      margin-bottom: 12px;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    table.ref-table th, table.ref-table td {
+      text-align: left;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.ref-table th {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111827;
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: var(--red-dim);
+      color: var(--red);
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    textarea.sync-box {
+      width: 100%;
+      min-height: 76px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      margin-top: 8px;
+    }
+
+    .host-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+    }
+
+    .host-step strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 20, 30, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: var(--nav-height);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .nav-btn .icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--green);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-row">
+        <div class="title-group">
+          <h1>🔨 6th Builder Fast-Track</h1>
+          <div class="subtitle">Custom route: BH6 (fresh) + Baby Dragon Lv 9→10</div>
+        </div>
+        <div class="pct-pill" id="overallPct">0% Ready</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallBar"></div>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <span class="label">Gear-Ups</span>
+          <span class="val" id="statGear">0/3</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label">Baby Drag</span>
+          <span class="val" id="statTroop">10/18</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label">M. Mortar</span>
+          <span class="val" id="statDef">1/9</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label">Heroes</span>
+          <span class="val" id="statHeroes">5/45</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: STEP-BY-STEP ROADMAP -->
+    <section id="tab-steps" class="tab-panel active">
+      <div class="next-card" id="nextActionCard">
+        <div class="eyebrow">
+          <span>⚡ Your Next Best Move</span>
+          <span id="stepsDoneCount">0 / 0 steps</span>
+        </div>
+        <h2 class="next-title" id="nextActionTitle">Loading...</h2>
+        <p class="next-desc" id="nextActionDesc"></p>
+      </div>
+
+      <div id="phasesContainer"></div>
+    </section>
+
+    <!-- TAB 2: LIVE B.O.B TRACKER -->
+    <section id="tab-tracker" class="tab-panel">
+      <!-- Task 1: Gear Ups -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Three Home Village Gear-Ups</h2>
+          <span class="badge" id="badgeGear">0 / 3</span>
+        </div>
+        <label class="gear-row">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">Double Cannon Gear-Up</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">Needs BB Double Cannon Lv 4 + HV Cannon Lv 7 (2 days)</div>
+          </div>
+          <input type="checkbox" class="step-check" id="gearCannon" />
+        </label>
+        <label class="gear-row">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">Archer Tower Gear-Up</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">Needs BB Archer Tower Lv 6 + HV Archer Tower Lv 10 (7 days)</div>
+          </div>
+          <input type="checkbox" class="step-check" id="gearArcher" />
+        </label>
+        <label class="gear-row">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">Multi Mortar Gear-Up</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">Needs BB Multi Mortar Lv 8 + HV Mortar Lv 8 (14 days — use Book!)</div>
+          </div>
+          <input type="checkbox" class="step-check" id="gearMortar" />
+        </label>
+      </div>
+
+      <!-- Task 2: Troop Lv 18 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Any Troop to Level 18</h2>
+          <span class="badge" id="badgeTroop">Lv 10 / 18</span>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper-info">
+            <div class="name">🐉 Baby Dragon</div>
+            <div class="sub" id="troopLabNote">Started at 9→10. Needs Star Lab Lv 9 at BH9.</div>
+          </div>
+          <div class="stepper-controls">
+            <button class="btn-step" data-field="babyDragon" data-delta="-1">−</button>
+            <div class="stepper-val" id="valBabyDragon">10</div>
+            <button class="btn-step" data-field="babyDragon" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 3: Defense Lv 9 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>3. Any Defense to Level 9</h2>
+          <span class="badge" id="badgeDef">Lv 1 / 9</span>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper-info">
+            <div class="name">💣 Multi Mortar</div>
+            <div class="sub">Best pick: you already need Lv 8 for the Gear-Up, then just +1 level!</div>
+          </div>
+          <div class="stepper-controls">
+            <button class="btn-step" data-field="multiMortar" data-delta="-1">−</button>
+            <div class="stepper-val" id="valMultiMortar">1</div>
+            <button class="btn-step" data-field="multiMortar" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 4: 45 Hero Levels -->
+      <div class="card">
+        <div class="card-head">
+          <h2>4. Combined Hero Levels = 45</h2>
+          <span class="badge" id="badgeHeroes">5 / 45</span>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper-info">
+            <div class="name">🤖 Battle Machine</div>
+            <div class="sub">Target: Lv 23 (keep upgrading whenever Elixir allows)</div>
+          </div>
+          <div class="stepper-controls">
+            <button class="btn-step" data-field="battleMachine" data-delta="-1">−</button>
+            <div class="stepper-val" id="valBattleMachine">5</div>
+            <button class="btn-step" data-field="battleMachine" data-delta="1">+</button>
+          </div>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper-info">
+            <div class="name">🚁 Battle Copter (BH8)</div>
+            <div class="sub">Unlocks at Lv 15 for 2.5M Elixir! Target: Lv 22</div>
+          </div>
+          <div class="stepper-controls">
+            <button class="btn-step" data-field="battleCopter" data-delta="-1">−</button>
+            <div class="stepper-val" id="valBattleCopter">0</div>
+            <button class="btn-step" data-field="battleCopter" data-delta="1">+</button>
+          </div>
+        </div>
+        <div class="hero-plan-box" id="heroPlanText"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FARMING & META TIPS -->
+    <section id="tab-tips" class="tab-panel">
+      <div class="warn-box">
+        <strong>⚠️ Important (Current Meta):</strong> The old "drop troops &amp; force-close the app" exploit was patched by Supercell. Use the fast farming loops below instead!
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>💰 Fastest Loot Farming Loops</h2>
+        </div>
+        <ul class="tip-list">
+          <li><strong>Builder Gold Loop (Baby Dragon Stage-1 Rush):</strong> Drop your Lv 10→18 Baby Dragons spread out to trigger rage, wipe Stage 1 for a fast 3-Star Gold payout + Daily Star Bonus, then surrender Stage 2 to save time.</li>
+          <li><strong>Builder Elixir Loop (Drop &amp; Surrender):</strong> Elixir is your #1 bottleneck (Heroes + Baby Dragon). To farm Elixir fast without waiting, drop 1 troop/hero and immediately surrender. Every attack triggers an opponent defense on your base, giving you steady Elixir payouts in your Elixir Cart.</li>
+          <li><strong>Weekly Raid Medals (HUGE Shortcut):</strong> Every week in the Trader Shop, spend Clan Capital Raid Medals on <strong>Builder Elixir</strong> (and <strong>Clock Tower Potions</strong>). This shaves weeks off the Hero grind!</li>
+          <li><strong>Clock Tower Every Day:</strong> Upgrade your Clock Tower early and tap the free boost every 22 hours — it speeds up <em>both</em> builders AND your Star Lab simultaneously.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🚫 What to NEVER Upgrade (Zero Waste)</h2>
+        </div>
+        <ul class="tip-list">
+          <li><strong>No Walls:</strong> Completely useless for 6th Builder speed.</li>
+          <li><strong>No Other Troops:</strong> Only Baby Dragon in the Star Lab. Do not upgrade Barracks past BH6 unless you want to — Baby Dragons are already unlocked!</li>
+          <li><strong>No Random Defenses:</strong> Place new BH6/7/8 buildings at <strong>Level 1</strong> just to unlock the next BH. Only level up: Double Cannon (to 4), Archer Tower (to 6), and Multi Mortar (to 9).</li>
+          <li><strong>No Gem Mine / Guard Post / Traps:</strong> Skip until after you unlock B.O.B!</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>✨ Best Magic Items to Save</h2>
+        </div>
+        <ul class="tip-list">
+          <li><strong>Book of Building:</strong> Save one for the <strong>14-day Multi Mortar Gear-Up</strong> in your Home Village! It frees up your Master Builder immediately so your BB doesn't stall for 2 weeks.</li>
+          <li><strong>Rune of Builder Elixir:</strong> Only use once both Elixir Storages are maxed (BH8/BH9) so you get maximum value for Heroes &amp; Baby Dragon Lv 16–18.</li>
+          <li><strong>Clock Tower Potions:</strong> Pop them whenever both Builders + Star Lab are running.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📦 Quick Milestone Reference</h2>
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Builder Hall</th>
+              <th>Baby Drag Cap</th>
+              <th>Key Unlock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>BH6</strong> (Now)</td>
+              <td>Lv 12 (Lab 6)</td>
+              <td>Stage 2 + O.T.T.O (2nd Builder!)</td>
+            </tr>
+            <tr>
+              <td><strong>BH7</strong></td>
+              <td>Lv 14 (Lab 7)</td>
+              <td>Higher Storages + Clock Tower</td>
+            </tr>
+            <tr>
+              <td><strong>BH8</strong></td>
+              <td>Lv 16 (Lab 8)</td>
+              <td><strong>Battle Copter (starts Lv 15!)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>BH9</strong></td>
+              <td>Lv 18 (Lab 9)</td>
+              <td><strong>B.O.B Control</strong> + Multi Mortar Lv 9</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: PHONE ACCESS & BACKUP -->
+    <section id="tab-phone" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>📱 Free Ways to Access on Your Phone</h2>
+        </div>
+        <div class="host-step">
+          <strong>Option 1 (Fastest — 15 Seconds, Free): Netlify Drop</strong>
+          Go to <code>app.netlify.com/drop</code> on your PC, drag-and-drop the folder containing this <code>index.html</code> file, and you immediately get a live HTTPS link to open on your phone! (Sign in with a free Netlify account so the link stays permanent.)
+        </div>
+        <div class="host-step">
+          <strong>Option 2 (100% Free Forever): GitHub Pages</strong>
+          Create a free GitHub repo, upload <code>index.html</code>, go to <em>Settings → Pages → Deploy from branch (main)</em>. You get a permanent <code>username.github.io/repo</code> URL.
+        </div>
+        <div class="host-step">
+          <strong>Option 3 (Zero Hosting): Open Locally on Phone</strong>
+          AirDrop, email, or send <code>index.html</code> to your phone (Files app on iPhone / My Files on Android) and open it in Safari or Chrome — it works 100% offline with zero servers!
+        </div>
+        <div class="host-step">
+          <strong>Pro Tip — Make it Feel Like a Native App:</strong>
+          Once opened in Safari (iPhone: Share → <em>Add to Home Screen</em>) or Chrome (Android: ⋮ Menu → <em>Add to Home screen</em>), it launches full-screen right next to Clash of Clans!
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>💾 Backup &amp; Sync Progress</h2>
+        </div>
+        <div style="font-size:0.81rem;color:var(--text-muted);">
+          Your progress auto-saves on this device. To move your checklist between PC and phone, copy/paste your save code below.
+        </div>
+        <textarea class="sync-box" id="syncData" placeholder="Click 'Export Code' to copy your progress, or paste a code here and click 'Import'..."></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnExport">Export &amp; Copy Code</button>
+          <button class="btn" id="btnImport">Import Code</button>
+          <button class="btn btn-danger" id="btnReset">Reset to BH6 Start</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="steps">
+        <span class="icon">🗺️</span>
+        <span>Steps</span>
+      </button>
+      <button class="nav-btn" data-tab="tracker">
+        <span class="icon">🎯</span>
+        <span>B.O.B</span>
+      </button>
+      <button class="nav-btn" data-tab="tips">
+        <span class="icon">⚡</span>
+        <span>Farm &amp; Tips</span>
+      </button>
+      <button class="nav-btn" data-tab="phone">
+        <span class="icon">📱</span>
+        <span>Phone/Sync</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const STORAGE_KEY = "coc_6th_builder_guide_v1";
+
+    const PHASES = [
+      {
+        id: "phase1",
+        tag: "Phase 1 • BH6",
+        name: "Unlock 2nd Builder & Rush to BH7",
+        sub: "Start here! You're fresh BH6 with Baby Dragon 9→10.",
+        steps: [
+          {
+            id: "p1_s1",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Claim Stage 2 & O.T.T.O's Outpost (2nd Builder!)",
+            detail: "If you haven't tapped the western cave yet, unlock Stage 2 immediately. This gives you a 2nd permanent Builder in Builder Base — doubling your speed from day one.",
+            tip: "Never let either builder sit idle. From now on, Builder 1 handles rushing/storages/Multi Mortar, and Builder 2 handles Heroes & quick placements."
+          },
+          {
+            id: "p1_s2",
+            slot: "lab",
+            slotLabel: "Star Lab",
+            title: "Upgrade Star Lab to Lv 6 → Baby Dragon 10 → 12",
+            detail: "As soon as your Baby Dragon finishes hitting Lv 10, upgrade Star Lab to Lv 6 (if not already) and push Baby Dragon to Lv 11 and Lv 12.",
+            tip: "Lab upgrades don't use a Builder! Keep Baby Dragon researching 24/7."
+          },
+          {
+            id: "p1_s3",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Place ALL new BH6 buildings (leave at Lv 1!)",
+            detail: "Buy and place the mandatory BH6 structures (Roaster, 2nd Crusher, Archer Tower, Mines/Traps) so the game lets you start BH7. Do NOT upgrade them.",
+            tip: "Placing Lv 1 buildings is fast and cheap. Skip walls completely."
+          },
+          {
+            id: "p1_s4",
+            slot: "b2",
+            slotLabel: "Builder 2",
+            title: "Upgrade Gold Storages enough to afford BH7 + Clock Tower",
+            detail: "Upgrade your Gold Storages just enough to hold the Gold cost for BH7, and bump your Clock Tower up for free daily speedup boosts.",
+            tip: "Only upgrade Elixir Storages when you actually hit the cap for Baby Dragon or Hero upgrades."
+          },
+          {
+            id: "p1_s5",
+            slot: "hv",
+            slotLabel: "Gear-Up #1",
+            title: "Knock out Double Cannon Gear-Up (if not done)",
+            detail: "Make sure 1 Builder Base Double Cannon is Lv 4, then send Master Builder to gear up a Lv 7+ Cannon in your Home Village (takes 2 days).",
+            tip: "Easy 1/3 Gear-Ups done early while your 2nd Builder keeps working in Builder Base!"
+          },
+          {
+            id: "p1_s6",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Start Builder Hall 7 Upgrade!",
+            detail: "Once all BH6 buildings are placed and you have the Gold, start BH7 immediately. Don't wait to max anything at BH6.",
+            tip: "While BH7 builds, keep Battle Machine and Baby Dragon upgrading."
+          }
+        ]
+      },
+      {
+        id: "phase2",
+        tag: "Phase 2 • BH7",
+        name: "Blitz Through BH7 to BH8",
+        sub: "BH7 is just a pit stop on the way to Battle Copter at BH8.",
+        steps: [
+          {
+            id: "p2_s1",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Place ALL new BH7 buildings at Level 1",
+            detail: "Place the mandatory BH7 defenses/traps (Giant Cannon, 2nd Hidden Tesla, Firecrackers, Traps). Leave them all at Lv 1.",
+            tip: "Zero extra upgrades on these — every day saved gets you Battle Copter sooner."
+          },
+          {
+            id: "p2_s2",
+            slot: "lab",
+            slotLabel: "Star Lab",
+            title: "Upgrade Star Lab to Lv 7 → Baby Dragon 13 → 14",
+            detail: "Raise your Star Lab to Lv 7 as soon as BH7 finishes, then immediately resume Baby Dragon upgrades to Lv 14.",
+            tip: "Lv 14 Baby Dragons crush Stage 1 bases effortlessly for fast Gold farming."
+          },
+          {
+            id: "p2_s3",
+            slot: "b2",
+            slotLabel: "Builder 2",
+            title: "Keep Battle Machine upgrading + prep Storages for BH8",
+            detail: "Upgrade Gold & Elixir Storages as needed to hold BH8 Gold cost and 2.5M Elixir (for Battle Copter at BH8!). Keep pumping Battle Machine with spare Elixir.",
+            tip: "Aim to arrive at BH8 with at least 2.5M Elixir capacity so you can buy Battle Copter on Day 1!"
+          },
+          {
+            id: "p2_s4",
+            slot: "hv",
+            slotLabel: "Gear-Up #2",
+            title: "Get 1 BB Archer Tower to Lv 6 → Gear-Up HV Archer Tower",
+            detail: "Upgrade one Builder Base Archer Tower to Lv 6, then gear up a Lv 10+ Archer Tower in your Home Village (7 days).",
+            tip: "That's 2/3 Gear-Ups completed!"
+          },
+          {
+            id: "p2_s5",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Start Builder Hall 8 Upgrade!",
+            detail: "As soon as BH7 mandatory buildings are down and Gold is ready, fire off BH8.",
+            tip: "BH8 is the biggest milestone before BH9 because Battle Copter gives you 15 FREE Hero levels instantly!"
+          }
+        ]
+      },
+      {
+        id: "phase3",
+        tag: "Phase 3 • BH8",
+        name: "Unlock Battle Copter & Rush to BH9",
+        sub: "Instant +15 Hero levels! Start Multi Mortar climb here.",
+        steps: [
+          {
+            id: "p3_s1",
+            slot: "b2",
+            slotLabel: "Builder 2",
+            title: "Build Battle Copter IMMEDIATELY (2.5M Elixir → Starts Lv 15!)",
+            detail: "Place the Battle Copter Altar right away. You instantly jump +15 Hero levels toward your 45-level goal!",
+            tip: "Update your Battle Copter to Lv 15 in the B.O.B tab once built — watch your progress bar jump!"
+          },
+          {
+            id: "p3_s2",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Place ALL new BH8 buildings at Level 1",
+            detail: "Place Mega Tesla and remaining BH8 structures/traps at Lv 1 so BH9 becomes unlocked.",
+            tip: "Do NOT waste Gold upgrading Mega Tesla — Multi Mortar is faster because you need it at Lv 8 for the Gear-Up anyway."
+          },
+          {
+            id: "p3_s3",
+            slot: "lab",
+            slotLabel: "Star Lab",
+            title: "Upgrade Star Lab to Lv 8 → Baby Dragon 15 → 16",
+            detail: "Upgrade Star Lab to Lv 8 and push Baby Dragon to Lv 16.",
+            tip: "You're now only 2 levels away from finishing the Troop requirement!"
+          },
+          {
+            id: "p3_s4",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Upgrade Storages for BH9 + Start Multi Mortar toward Lv 8",
+            detail: "Make sure Gold & Elixir Storages can hold BH9 costs (and Lv 18 Baby Dragon / Lv 22+ Heroes). Put extra Gold into Multi Mortar.",
+            tip: "Multi Mortar Lv 8 unlocks your 3rd and final Gear-Up, and Lv 9 completes your Defense task!"
+          },
+          {
+            id: "p3_s5",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Start Builder Hall 9 Upgrade!",
+            detail: "Launch BH9 as soon as mandatory BH8 buildings are placed and Gold is ready.",
+            tip: "While BH9 upgrades, keep upgrading Battle Machine & Battle Copter!"
+          }
+        ]
+      },
+      {
+        id: "phase4",
+        tag: "Phase 4 • BH9",
+        name: "Build B.O.B Control & Finish Troop + Defense + Gear-Up",
+        sub: "You've reached BH9! Lock in 3 of the 4 B.O.B tasks.",
+        steps: [
+          {
+            id: "p4_s1",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Place B.O.B Control (Lv 1)",
+            detail: "Build B.O.B Control as soon as BH9 finishes so you can track and upgrade it as each task completes.",
+            tip: "Upgrading B.O.B Control from Lv 1→5 is instant and free once each task is done!"
+          },
+          {
+            id: "p4_s2",
+            slot: "lab",
+            slotLabel: "Star Lab",
+            title: "Star Lab Lv 9 → Baby Dragon 17 → 18 (TASK DONE! ✅)",
+            detail: "Upgrade Star Lab to Lv 9 and finish Baby Dragon Lv 17 and Lv 18. That permanently finishes B.O.B Task #2!",
+            tip: "Once Baby Dragon hits 18, 100% of your Builder Elixir goes straight into Heroes!"
+          },
+          {
+            id: "p4_s3",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Push Multi Mortar to Lv 8 → Gear-Up HV Mortar (TASK DONE! ✅)",
+            detail: "Once Multi Mortar hits Lv 8, gear up your Lv 8+ Home Village Mortar (14 days — use a Book of Building if you have one!). That finishes all 3 Gear-Ups!",
+            tip: "If you don't have a Book of Building, start the 14-day gear-up while your 2nd Builder keeps upgrading Heroes in Builder Base."
+          },
+          {
+            id: "p4_s4",
+            slot: "b1",
+            slotLabel: "Builder 1",
+            title: "Upgrade Multi Mortar Lv 8 → Lv 9 (TASK DONE! ✅)",
+            detail: "Just one more upgrade on your Multi Mortar completes the 'Any Defense to Level 9' task!",
+            tip: "Now BOTH builders are 100% free to upgrade Battle Machine and Battle Copter simultaneously!"
+          }
+        ]
+      },
+      {
+        id: "phase5",
+        tag: "Phase 5 • Finish",
+        name: "Double-Builder Hero Sprint & Unlock 6th Builder!",
+        sub: "Run both builders on Heroes until combined level = 45.",
+        steps: [
+          {
+            id: "p5_s1",
+            slot: "both",
+            slotLabel: "Both Builders",
+            title: "Upgrade Battle Machine & Battle Copter side-by-side to 45 total",
+            detail: "Fastest & cheapest target: Battle Machine Lv 23 + Battle Copter Lv 22 = 45 (or 22 / 23). Always upgrade whichever hero currently has the shorter upgrade time!",
+            tip: "Use Weekly Raid Medals for Builder Elixir + Clock Tower boosts every day to cut weeks off this final stretch."
+          },
+          {
+            id: "p5_s2",
+            slot: "b1",
+            slotLabel: "Unlock!",
+            title: "Upgrade B.O.B Control to Level 5 → Claim 6th Builder! 🎉",
+            detail: "Tap B.O.B Control to complete all remaining upgrades to Lv 5. B.O.B's Hut unlocks in your Home Village — you now have 6 permanent builders!",
+            tip: "Congrats! You can now place B.O.B's Hut in your Home Village right away."
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      checkedSteps: {},
+      collapsedPhases: {},
+      gearCannon: false,
+      gearArcher: false,
+      gearMortar: false,
+      babyDragon: 10,     // User starting position: Lv 9 upgrading to 10
+      multiMortar: 1,     // User can adjust to their actual Multi Mortar level
+      battleMachine: 5,   // User can adjust to their actual Battle Machine level
+      battleCopter: 0     // Unlocks at Lv 15 at BH8
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          checkedSteps: { ...(parsed.checkedSteps || {}) },
+          collapsedPhases: { ...(parsed.collapsedPhases || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function computeProgress() {
+      const gears = (state.gearCannon ? 1 : 0) + (state.gearArcher ? 1 : 0) + (state.gearMortar ? 1 : 0);
+      const gearPct = gears / 3;
+      const troopPct = Math.min(state.babyDragon, 18) / 18;
+      const defPct = Math.min(state.multiMortar, 9) / 9;
+      const heroTotal = state.battleMachine + state.battleCopter;
+      const heroPct = Math.min(heroTotal, 45) / 45;
+
+      // Weighted toward real grind effort: Heroes 45%, Troop 20%, Defense 15%, Gear-Ups 20%
+      const overall = Math.round((heroPct * 0.45 + troopPct * 0.20 + defPct * 0.15 + gearPct * 0.20) * 100);
+      return { gears, heroTotal, overall };
+    }
+
+    function renderHeader() {
+      const { gears, heroTotal, overall } = computeProgress();
+      document.getElementById("overallPct").textContent = overall + "% Ready";
+      document.getElementById("overallBar").style.width = overall + "%";
+
+      const elGear = document.getElementById("statGear");
+      elGear.textContent = `${gears}/3`;
+      elGear.classList.toggle("done", gears >= 3);
+
+      const elTroop = document.getElementById("statTroop");
+      elTroop.textContent = `${state.babyDragon}/18`;
+      elTroop.classList.toggle("done", state.babyDragon >= 18);
+
+      const elDef = document.getElementById("statDef");
+      elDef.textContent = `${state.multiMortar}/9`;
+      elDef.classList.toggle("done", state.multiMortar >= 9);
+
+      const elHeroes = document.getElementById("statHeroes");
+      elHeroes.textContent = `${heroTotal}/45`;
+      elHeroes.classList.toggle("done", heroTotal >= 45);
+    }
+
+    function renderPhases() {
+      const container = document.getElementById("phasesContainer");
+      container.innerHTML = "";
+
+      let totalSteps = 0;
+      let doneSteps = 0;
+      let firstUnchecked = null;
+
+      PHASES.forEach(phase => {
+        const phaseDone = phase.steps.filter(s => state.checkedSteps[s.id]).length;
+        totalSteps += phase.steps.length;
+        doneSteps += phaseDone;
+
+        if (!firstUnchecked) {
+          const found = phase.steps.find(s => !state.checkedSteps[s.id]);
+          if (found) firstUnchecked = { phase, step: found };
+        }
+
+        const isComplete = phaseDone === phase.steps.length;
+        const isCollapsed = !!state.collapsedPhases[phase.id];
+
+        const card = document.createElement("div");
+        card.className = "phase-card" + (isCollapsed ? " collapsed" : "");
+
+        const header = document.createElement("button");
+        header.className = "phase-header";
+        header.type = "button";
+        header.innerHTML = `
+          <div class="phase-title-wrap">
+            <div class="phase-badge-row">
+              <span class="phase-tag ${isComplete ? "complete" : ""}">${isComplete ? "✓ " : ""}${phase.tag}</span>
+              <span class="phase-name">${phase.name}</span>
+            </div>
+            <div class="phase-sub">${phase.sub}</div>
+          </div>
+          <div class="phase-right">
+            <span class="phase-count">${phaseDone}/${phase.steps.length}</span>
+            <span class="chevron">▼</span>
+          </div>
+        `;
+        header.addEventListener("click", () => {
+          state.collapsedPhases[phase.id] = !state.collapsedPhases[phase.id];
+          saveState();
+        });
+
+        const body = document.createElement("div");
+        body.className = "phase-body";
+
+        phase.steps.forEach(step => {
+          const checked = !!state.checkedSteps[step.id];
+          const item = document.createElement("label");
+          item.className = "step-item" + (checked ? " checked" : "");
+          item.innerHTML = `
+            <input type="checkbox" class="step-check" ${checked ? "checked" : ""} />
+            <div class="step-content">
+              <div class="step-top">
+                <span class="slot-pill slot-${step.slot}">${step.slotLabel}</span>
+                <div class="step-title">${step.title}</div>
+              </div>
+              <div class="step-detail">${step.detail}</div>
+              <div class="step-tip">💡 ${step.tip}</div>
+            </div>
+          `;
+          const cb = item.querySelector("input");
+          cb.addEventListener("change", () => {
+            state.checkedSteps[step.id] = cb.checked;
+            saveState();
+            if (cb.checked) showToast("Step completed!");
+          });
+          body.appendChild(item);
+        });
+
+        card.appendChild(header);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+
+      document.getElementById("stepsDoneCount").textContent = `${doneSteps} / ${totalSteps} steps`;
+
+      const titleEl = document.getElementById("nextActionTitle");
+      const descEl = document.getElementById("nextActionDesc");
+      if (firstUnchecked) {
+        titleEl.textContent = `${firstUnchecked.phase.tag}: ${firstUnchecked.step.title}`;
+        descEl.textContent = firstUnchecked.step.detail;
+      } else {
+        titleEl.textContent = "🎉 All Steps Complete — Enjoy Your 6th Builder!";
+        descEl.textContent = "B.O.B is unlocked in your Home Village. Mission accomplished!";
+      }
+    }
+
+    function renderTracker() {
+      const { gears, heroTotal } = computeProgress();
+
+      document.getElementById("gearCannon").checked = state.gearCannon;
+      document.getElementById("gearArcher").checked = state.gearArcher;
+      document.getElementById("gearMortar").checked = state.gearMortar;
+
+      const bGear = document.getElementById("badgeGear");
+      bGear.textContent = `${gears} / 3`;
+      bGear.classList.toggle("done", gears >= 3);
+
+      document.getElementById("valBabyDragon").textContent = state.babyDragon;
+      const bTroop = document.getElementById("badgeTroop");
+      bTroop.textContent = `Lv ${state.babyDragon} / 18`;
+      bTroop.classList.toggle("done", state.babyDragon >= 18);
+
+      const labNote = document.getElementById("troopLabNote");
+      if (state.babyDragon >= 18) {
+        labNote.textContent = "✅ Maxed for B.O.B! Spend all future Elixir on Heroes.";
+      } else if (state.babyDragon < 12) {
+        labNote.textContent = `${18 - state.babyDragon} levels left • Current cap at BH6 (Lab 6) is Lv 12.`;
+      } else if (state.babyDragon < 14) {
+        labNote.textContent = `${18 - state.babyDragon} levels left • Needs BH7 (Star Lab 7) for Lv 13–14.`;
+      } else if (state.babyDragon < 16) {
+        labNote.textContent = `${18 - state.babyDragon} levels left • Needs BH8 (Star Lab 8) for Lv 15–16.`;
+      } else {
+        labNote.textContent = `${18 - state.babyDragon} levels left • Needs BH9 (Star Lab 9) for Lv 17–18.`;
+      }
+
+      document.getElementById("valMultiMortar").textContent = state.multiMortar;
+      const bDef = document.getElementById("badgeDef");
+      bDef.textContent = `Lv ${state.multiMortar} / 9`;
+      bDef.classList.toggle("done", state.multiMortar >= 9);
+
+      document.getElementById("valBattleMachine").textContent = state.battleMachine;
+      document.getElementById("valBattleCopter").textContent = state.battleCopter;
+      const bHeroes = document.getElementById("badgeHeroes");
+      bHeroes.textContent = `${heroTotal} / 45`;
+      bHeroes.classList.toggle("done", heroTotal >= 45);
+
+      const planEl = document.getElementById("heroPlanText");
+      const remaining = Math.max(0, 45 - heroTotal);
+      if (remaining === 0) {
+        planEl.innerHTML = "✅ <strong>Hero Task Complete!</strong> You hit 45 combined hero levels.";
+      } else if (state.battleCopter === 0) {
+        const afterCopter = Math.max(0, 45 - (state.battleMachine + 15));
+        planEl.innerHTML = `💡 <strong>Smart Tip:</strong> Unlocking Battle Copter at BH8 gives you <strong>+15 levels instantly</strong>! After unlocking it, you'll only need <strong>${afterCopter} more upgrades</strong> total (recommended split: <strong>BM 23 + BC 22</strong>).`;
+      } else {
+        const bmNeed = Math.max(0, 23 - state.battleMachine);
+        const bcNeed = Math.max(0, 22 - state.battleCopter);
+        planEl.innerHTML = `🎯 <strong>${remaining} levels left</strong> to reach 45. Fastest balanced path: Battle Machine <strong>${state.battleMachine}→23</strong> (${bmNeed} left) &amp; Battle Copter <strong>${state.battleCopter}→22</strong> (${bcNeed} left). Always upgrade whichever hero has the shorter timer!`;
+      }
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderPhases();
+      renderTracker();
+    }
+
+    // Tab Navigation
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Gear-up checkboxes
+    ["gearCannon", "gearArcher", "gearMortar"].forEach(id => {
+      document.getElementById(id).addEventListener("change", e => {
+        state[id] = e.target.checked;
+        saveState();
+      });
+    });
+
+    // Steppers
+    const LIMITS = {
+      babyDragon: [1, 20],
+      multiMortar: [1, 10],
+      battleMachine: [1, 35],
+      battleCopter: [0, 35]
+    };
+
+    document.querySelectorAll(".btn-step").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.field;
+        const delta = parseInt(btn.dataset.delta, 10);
+        const [min, max] = LIMITS[field];
+        let next = state[field] + delta;
+
+        // Special QoL for Battle Copter: jumps 0 <-> 15 since it unlocks at Lv 15!
+        if (field === "battleCopter") {
+          if (state.battleCopter === 0 && delta > 0) next = 15;
+          else if (state.battleCopter === 15 && delta < 0) next = 0;
+        }
+
+        state[field] = Math.max(min, Math.min(max, next));
+        saveState();
+      });
+    });
+
+    // Export / Import / Reset
+    document.getElementById("btnExport").addEventListener("click", async () => {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const box = document.getElementById("syncData");
+      box.value = code;
+      box.select();
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("Save code copied!");
+      } catch {
+        showToast("Code generated — copy it from the box!");
+      }
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      const raw = document.getElementById("syncData").value.trim();
+      if (!raw) return showToast("Paste a save code first!");
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        state = {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          checkedSteps: { ...(parsed.checkedSteps || {}) },
+          collapsedPhases: { ...(parsed.collapsedPhases || {}) }
+        };
+        saveState();
+        showToast("Progress imported!");
+      } catch {
+        showToast("Invalid save code!");
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("Reset all progress back to your BH6 + Baby Dragon 10 starting state?")) {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        showToast("Reset to BH6 start!");
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
